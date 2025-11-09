@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+<!--     <link
+      href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+      rel="stylesheet"
+    /> -->
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #f5f5f5;
+        margin: 0;
+        touch-action: manipulation; /* 追加 */
+      }
+      .calculator {
+        display: inline-block;
+        max-width: 768px;
+        width: 100%;
+        background-color: #fff;
+        box-sizing: border-box;
+      }
+      #display {
+        width: 95%;
+        height: 50px;
+        font-size: 24px;
+        margin-bottom: 10px;
+        text-align: right;
+        padding: 10px;
+        border: 3px solid #ddd;
+        border-radius: 10px;
+        box-sizing: border-box;
+        margin: 10px;
+        font-family: "Anton", sans-serif;
+      }
+      .button {
+        all: unset;
+        display: flex;
+        width: 22.5%;
+        height: 60px;
+        line-height: 60px;
+        font-size: 35px;
+        margin-bottom: 12px;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        background-color: #f0f0f0;
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+        display: inline-block;
+        font-family: "Anton", sans-serif;
+        font-weight: 400;
+      }
+      .large-button {
+        width: 44%;
+        height: 60px;
+        font-size: 35px;
+        margin: 2%;
+        border: 1px solid #ccc;
+        border-radius: 30px;
+        background-color: #e0e0e0;
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+        display: inline-block;
+/*         font-family: "Anton", sans-serif;
+        font-weight: 900; */
+      }
+      #history {
+        width: 95%;
+        height: 25vh;
+        text-align: left;
+        margin-top: 15px;
+        border: 1px solid #ccc;
+        padding: 10px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 16px;
+        background-color: #fafafa;
+        border-radius: 5px;
+        box-sizing: border-box;
+        margin: 0 auto;
+        margin-bottom: 10px;
+      }
+      #addShortcutButton {
+        width: 250px;
+        height: 30px;
+        font-size: 15px;
+        margin: 2%;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        background-color: #e0e0e0;
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+        display: inline-block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly value="" /><br />
+      <div id="history"></div>
+      <!-- 1行目 -->
+      <button class="button" onclick="appendNumber('7')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_7.png?v=1740813078980" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="appendNumber('8')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_8.png?v=1740813081847" style="width: 35px; height: 35px;" />
+      </button>
+
+      <button class="button" onclick="appendNumber('9')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_9.png?v=1740813083434" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="setOperator('/')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Waru.png?v=1740813094749" style="width: 35px; height: 35px;" />
+      </button>
+
+      
+      <!-- 2行目 -->
+      <button class="button" onclick="appendNumber('4')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_4.png?v=1740813071810" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="appendNumber('5')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_5.png?v=1740813073543" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="appendNumber('6')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_6.png?v=1740813075517" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="setOperator('*')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Kakeru.png?v=1740813097105" style="width: 35px; height: 35px;" />
+      </button><br />
+      
+      <!-- 3行目 -->
+      <button class="button" onclick="appendNumber('1')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_1.png?v=1740813059207" style="width: 35px; height: 35px;" />
+      </button>
+        
+      <button class="button" onclick="appendNumber('2')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_2.png?v=1740813068218" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="appendNumber('3')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_3.png?v=1740813069867" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="setOperator('-')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Minus.png?v=1740813113485" style="width: 35px; height: 35px;" />
+      </button><br />
+      
+      <!-- 4行目 -->
+      <button class="button" onclick="appendNumber('0')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_0.png?v=1740813088800" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="appendNumber('00')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_00.png?v=1740813091667" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="clearResult()">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_CR.png?v=1740813111553" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="button" onclick="backspace()">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Yajirushi.png?v=1740813103774" style="width: 35px; height: 35px;" />
+      </button><br />
+      
+      <!-- 5行目 -->
+      <button class="large-button" onclick="setOperator('+')">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Tasu.png?v=1740813099553" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button class="large-button" onclick="calculate()">
+        <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Equal.png?v=1740813115741" style="width: 35px; height: 35px;" />
+      </button>
+      
+      <button id="addShortcutButton">このページをホーム画面に追加</button>
+    </div>
+
+    <script>
+      let currentInput = "0"; // 計算用入力値
+      let displayValue = "0"; // 表示用式（計算せず保持）
+      let previousResult = 0; // 前回の結果
+      let operator = null; // 現在の演算子
+      let newInput = true; // 新規入力フラグ
+      let currentExpression = ""; // 現在の計算式
+      let isFirstCalculation = true; // 最初の計算かどうか
+
+      function appendNumber(num) {
+        if (newInput) {
+          currentInput = num;
+          displayValue = num;
+          currentExpression = num;
+          newInput = false;
+        } else {
+          currentInput += num;
+          displayValue += num;
+          currentExpression += num;
+        }
+        updateDisplay();
+      }
+
+      function backspace() {
+        if (currentInput === "0") return;
+
+        currentInput = currentInput.slice(0, -1) || "0";
+        displayValue = currentInput;
+        currentExpression = currentInput;
+        updateDisplay();
+      }
+
+      function setOperator(op) {
+        operator = op;
+        if (newInput) {
+          currentInput = "0" + op;
+          displayValue = "0" + op;
+          currentExpression = "0" + op;
+          newInput = false;
+        } else {
+          currentInput += op;
+          displayValue += op;
+          currentExpression += op;
+        }
+        updateDisplay();
+      }
+
+      function calculate() {
+        let result;
+        try {
+          result = eval(currentInput);
+        } catch (e) {
+          result = "Error";
+        }
+
+        displayValue = currentExpression + "=" + result.toLocaleString();
+        currentInput = result.toString();
+
+        // History への追加
+        let historyEntry;
+        if (isFirstCalculation) {
+          historyEntry = `0+(${currentExpression})=${result.toLocaleString()}`;
+          isFirstCalculation = false;
+        } else {
+          historyEntry = `${previousResult.toLocaleString()}+(${currentExpression})=${(
+            previousResult + result
+          ).toLocaleString()}`;
+        }
+        addToHistory(historyEntry);
+
+        previousResult = previousResult + result;
+
+        operator = null;
+        newInput = true;
+        updateDisplay();
+      }
+
+      function clearResult() {
+        if (confirm("新しい計算を始めますか？")) {
+          currentInput = "0";
+          displayValue = "0";
+          currentExpression = "";
+          addToHistory("<br>--- Clear ---<br>"); // clear時にhistoryへ表示
+          previousResult = 0;
+          isFirstCalculation = true; // 初期化
+          operator = null;
+          newInput = true;
+          updateDisplay();
+        }
+      }
+
+      function updateDisplay() {
+        document.getElementById("display").value = displayValue;
+      }
+
+      function addToHistory(entry) {
+        const history = document.getElementById("history");
+        history.innerHTML += entry + "<br>"; // 改行コードを追加
+        history.scrollTop = history.scrollHeight;
+      }
+
+      // ズームを禁止するための JavaScript
+      document.addEventListener('touchstart', function(event) {
+        if (event.touches.length > 1) {
+          event.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('gesturestart', function(event) {
+        event.preventDefault();
+      });
+
+      document.addEventListener('gesturechange', function(event) {
+        event.preventDefault();
+      });
+
+      // ショートカットをホームに登録を促すスクリプト
+      document
+        .getElementById("addShortcutButton")
+        .addEventListener("click", function () {
+          if (navigator.userAgent.match(/iPhone|iPad|iPod/i)) {
+            alert(
+              "iPhoneの場合は、Safariの共有ボタンをタップし、「ホーム画面に追加」を選択してください。"
+            );
+          } else if (navigator.userAgent.match(/Android/i)) {
+            alert(
+              "Androidの場合は、ブラウザのメニューから「ホーム画面に追加」を選択してください。"
+            );
+          } else {
+            alert("この機能はサポートされていません。");
+          }
+        });
+    </script>
+  </body>
+</html>

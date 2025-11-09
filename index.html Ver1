@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+            body {
+              font-family: Arial, sans-serif;
+              text-align: center;
+      /*         padding: 10px; */
+              background-color: #f5f5f5;
+              margin: 0;
+            }
+            .calculator {
+              display: inline-block;
+              max-width: 768px; /* 最大幅を768pxに設定 */
+              width: 100%;
+      /*         padding: 15px; */
+      /*         border: 1px solid #ccc; */
+      /*         border-radius: 10px; */
+              background-color: #fff;
+      /*         box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); */
+              box-sizing: border-box;
+            }
+            #display {
+              width: 95%;
+              height: 50px;
+              font-size: 24px;
+              margin-bottom: 10px;
+              text-align: right;
+              padding: 10px;
+              border: 3px solid #ddd;
+              border-radius: 10px;
+              box-sizing: border-box;
+              margin: 10px;
+            }
+            .button {
+              all: unset; /* すべてのデフォルトスタイルをリセット */
+              display: flex; /* フレックスボックスを使用 */
+              width: 22.5%;
+              height: 60px;
+              line-height: 60px;
+              font-size: 35px;
+      /*         margin: 0.5%; */
+              margin-bottom: 12px;
+              border: 1px solid #ccc;
+              border-radius: 15px;
+              background-color: #f0f0f0;
+              cursor: pointer;
+              text-align: center;
+              box-sizing: border-box;
+              display: inline-block;
+              font-family: 'Anton', sans-serif; /* フォントファミリーを追加 */
+              font-weight: 400; Regularを指定（デフォルトなので省略可）
+            }
+            .large-button {
+              width: 44%;
+              height: 60px;
+              font-size: 35px;
+              margin: 2%;
+              border: 1px solid #ccc;
+              border-radius: 30px;
+              background-color: #e0e0e0;
+              cursor: pointer;
+              text-align: center;
+              box-sizing: border-box;
+              display: inline-block;
+              font-family: 'Anton', sans-serif; /* フォントファミリーを追加 */
+              font-weight: ９00; Regularを指定（デフォルトなので省略可）
+            }
+            #history {
+              width: 95%;
+      /*         height: 120px; */
+              height: 25vh;
+              text-align: left;
+              margin-top: 15px;
+              border: 1px solid #ccc;
+              padding: 10px;
+              overflow-y: auto;
+              font-family: monospace;
+              font-size: 16px;
+              background-color: #fafafa;
+              border-radius: 5px;
+              box-sizing: border-box;
+              margin: 0 auto; /* 水平方向の中央寄せ */
+              margin-bottom: 10px;
+            }
+            #addShortcutButton {
+            width: 250px;
+            height: 30px;
+            font-size: 15px;
+            margin: 2%;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            text-align: center;
+            box-sizing: border-box;
+            display: inline-block;
+            }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly value="" /><br />
+      <div id="history"></div>
+      <!-- 1行目 -->
+      <button class="button" onclick="appendNumber('7')">7</button>
+      <button class="button" onclick="appendNumber('8')">8</button>
+      <button class="button" onclick="appendNumber('9')">9</button>
+      <button class="button" onclick="setOperator('/')">÷</button><br />
+      <!-- 2行目 -->
+      <button class="button" onclick="appendNumber('4')">4</button>
+      <button class="button" onclick="appendNumber('5')">5</button>
+      <button class="button" onclick="appendNumber('6')">6</button>
+      <button class="button" onclick="setOperator('*')">*</button><br />
+      <!-- 3行目 -->
+      <button class="button" onclick="appendNumber('1')">1</button>
+      <button class="button" onclick="appendNumber('2')">2</button>
+      <button class="button" onclick="appendNumber('3')">3</button>
+      <button class="button" onclick="setOperator('-')">-</button><br />
+      <!-- 4行目 -->
+      <button class="button" onclick="appendNumber('0')">0</button>
+      <button class="button" onclick="appendNumber('00')">00</button>
+      <button class="button" onclick="clearResult()">CR</button>
+      <button class="button" onclick="backspace()">⇐</button><br />
+      <!-- 5行目 -->
+      <button class="large-button" onclick="setOperator('+')">＋</button>
+      <button class="large-button" onclick="calculate()">＝</button>
+      <button id="addShortcutButton">このページをホーム画面に追加</button>
+    </div>
+
+    <script>
+      let currentInput = "0"; // 計算用入力値
+      let displayValue = "0"; // 表示用式（計算せず保持）
+      let previousResult = 0; // 前回の結果
+      let operator = null; // 現在の演算子（使用しないが保持）
+      let newInput = true; // 新規入力フラグ
+      let isFirstCalculation = true; // 初回計算フラグ
+
+      function appendNumber(num) {
+        if (newInput) {
+          currentInput = num;
+          displayValue = num;
+          newInput = false;
+        } else {
+          currentInput += num;
+          displayValue += num;
+        }
+        updateDisplay();
+      }
+
+      function backspace() {
+        if (currentInput === "0") return; // 初期状態なら何もしない
+
+        if (displayValue.endsWith(" ")) {
+          // 末尾が空白の場合、空白と直前の演算子のみを削除
+          displayValue = displayValue.slice(0, -3) || "0"; // 空白 + 演算子 + 空白 を削除
+          currentInput = currentInput.slice(0, -2) || "0"; // 空白 + 演算子 を削除
+        } else {
+          // 末尾が文字の場合、1文字削除
+          displayValue = displayValue.slice(0, -1) || "0";
+          currentInput = currentInput.slice(0, -1) || "0";
+        }
+        updateDisplay();
+      }
+      
+      
+
+      function setOperator(op) {
+        operator = op;
+        currentInput += op;
+        // displayValue += ` ${op} `;
+        displayValue += `${op}`;
+        newInput = false;
+        updateDisplay();
+      }
+
+
+      function calculate() {
+        // 演算子が未設定の場合、"+"をデフォルトの演算子として設定
+        if (!operator) {
+          operator = "+";
+          currentInput = operator + currentInput; // 先頭に "+" を追加
+          displayValue = operator + displayValue; // 表示も同様に
+        }
+
+        let result;
+        let historyEntry;
+        try {
+          result = eval(currentInput); // 式全体を評価
+        } catch (e) {
+          result = "Error";
+        }
+
+        if (isFirstCalculation) {
+          // historyEntry = `${displayValue} = ${result.toLocaleString()}`;
+          historyEntry = `${displayValue.replace(
+            /\s+/g,
+            ""
+          )}=${result.toLocaleString()}`;
+          isFirstCalculation = false;
+        } else {
+          let incrementedResult = previousResult + result;
+          // historyEntry = `${previousResult.toLocaleString()} + ( ${displayValue} ) = ${incrementedResult.toLocaleString()}`;
+          historyEntry = `${previousResult.toLocaleString()}+(${displayValue.replace(
+            /\s+/g,
+            ""
+          )})=${incrementedResult.toLocaleString()}`;
+          result = incrementedResult;
+        }
+
+        addToHistory(historyEntry); // 結果を追加
+        addToHistory("<br>"); // 改行を追加
+        previousResult = result;
+
+        // ここで表示を更新
+        currentInput = result.toString(); // 結果だけを保持
+        displayValue = result.toLocaleString(); // 計算結果を表示
+        operator = null;
+        newInput = true;
+        updateDisplay();
+      }
+
+      function clearResult() {
+        currentInput = "0";
+        displayValue = "0";
+        previousResult = 0;
+        operator = null;
+        newInput = true;
+        isFirstCalculation = true;
+        addToHistory("<br>--- Clear ---<br><br>"); // Clear の表示
+        updateDisplay();
+      }
+
+      function updateDisplay() {
+        document.getElementById("display").value = displayValue;
+        // document.getElementById('display').value = result;
+      }
+
+      function addToHistory(entry) {
+        const history = document.getElementById("history");
+        history.innerHTML += entry;
+        history.scrollTop = history.scrollHeight;
+      }
+
+      // ショートカットをホームに登録を促すスクリプト
+      document
+        .getElementById("addShortcutButton")
+        .addEventListener("click", function () {
+          if (navigator.userAgent.match(/iPhone|iPad|iPod/i)) {
+            alert(
+              "iPhoneの場合は、Safariの共有ボタンをタップし、「ホーム画面に追加」を選択してください。"
+            );
+          } else if (navigator.userAgent.match(/Android/i)) {
+            alert(
+              "Androidの場合は、ブラウザのメニューから「ホーム画面に追加」を選択してください。"
+            );
+          } else {
+            alert("この機能はサポートされていません。");
+          }
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        touch-action: manipulation;
+/*         background: radial-gradient(circle at 90% 90% , #5fff9f, #dffe7b, #ffffff); */
+        background-color: #394d35;
+      }
+      .calculator {
+        display: inline-block;
+        max-width: 768px;
+        width: 100%;
+        background-color: #fff;
+        box-sizing: border-box;
+/*         padding: 10px; */
+        background: transparent;
+      }
+      #display {
+        all: unset;
+        width: 95%;
+        height: 50px;
+        font-size: 24px;
+        margin-bottom: 10px;
+        text-align: right;
+        padding: 10px;
+/*         border: 1px solid #ddd; */
+/*         border: 1px solid #546752; */
+        border-radius: 10px;
+        box-sizing: border-box;
+        margin: 10px;
+        /* 文字色は白　文字色は濃い緑*/
+        background-color: #163f0d;
+        color: #ffffff;
+        box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+        #history {
+        width: 95%;
+        height: 25vh;
+        text-align: left;
+        margin-top: 15px;
+        padding: 10px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 16px;
+        background-color: #fafafa;
+        border-radius: 10px;
+        box-sizing: border-box;
+        margin: 0 auto;
+        margin-bottom: 10px;
+        /* 文字色は白　文字色は濃い緑*/
+        background-color: #163f0d;
+        color: #ffffff;
+        box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.3);
+      }
+      .button {
+        all: unset;
+        display: inline-block;
+        width: 22.5%;
+        height: 60px;
+        line-height: 60px;
+        font-size: 35px;
+        margin: 2px;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        background-color: #88ae88;
+        /* background-color: #f0f0f0; */
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+      }
+      .large-button {
+        width: 44%;
+        height: 60px;
+        font-size: 35px;
+        margin: 5px;
+        border: 1px solid #ccc;
+        border-radius: 30px;
+        background-color: #52aa52;
+        /* background-color: #e0e0e0; */
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+        display: inline-block;
+      }
+
+      #addShortcutButton {
+        width: 250px;
+        height: 30px;
+        font-size: 15px;
+        margin: 2%;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        background-color: #e0e0e0;
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+        display: inline-block;
+      }
+      #QR_Button {
+        width: 250px;
+        height: 30px;
+        font-size: 15px;
+        margin: 2%;
+        border: 1px solid #ccc;
+        border-radius: 15px;
+        background-color: #e0e0e0;
+        cursor: pointer;
+        text-align: center;
+        box-sizing: border-box;
+        display: inline-block;
+      }
+      
+      /* モーダル（ＱＲコード紹介）のスタイル */
+        .modal {
+            display: none; /* 初期状態は非表示 */
+            position: fixed;
+            z-index: 1;
+            left: 50%; /* 左から50% */
+            top: 50%; /* 上から50% */
+            transform: translate(-50%, -50%); /* 自身の幅と高さの50%だけ移動 */
+            width: 300px;
+            height: 350px;
+            overflow: auto;
+            background-color: rgba(255, 255, 255, 0.90); /* 背景を白色で透過90% */
+        }
+        .modal-content {
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 200px;
+            hight: 200px;
+            max-width: 600px;
+        }
+        .close {
+            position: absolute; /* 絶対位置に設定 */
+            top: 10px; /* 上からの距離 */
+            left: 10px; /* 左からの距離 */
+            color: black;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+      /* モーダル（ＱＲコード紹介）のスタイル 　終わり*/
+      
+    </style>
+    
+    
+    
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly value="" /><br />
+      <div id="history"></div>
+      <div id="buttons"></div>
+      <button id="addShortcutButton">このページをホーム画面に追加</button><br />
+      <button id="QR_Button" onclick="openImage()">紹介用ＱＲコードの表示</button>
+    </div>
+    
+    <div id="myModal" class="modal">
+      <div class="modal-content">
+          <span class="close" onclick="closeImage()">&times;</span>
+  <!--         <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/QR_CODE.png?v=1740966816795" alt="紹介用ＱＲコード" style="width: 100%; hight: 100%;"> -->
+          <center>
+            <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/QR_CODE.png?v=1740966816795" alt="紹介用ＱＲコード" style="width: 70%; hight: 70%;">
+              <br/>紹介用ＱＲコード
+          </center>
+      </div>
+    </div>
+
+    <script>
+      "use strict"; // 厳密モードを有効化
+      const imageUrls = {
+        '1': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_1.png?v=1740813059207',
+        '2': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_2.png?v=1740813068218',
+        '3': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_3.png?v=1740813069867',
+        '4': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_4.png?v=1740813071810',
+        '5': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_5.png?v=1740813073543',
+        '6': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_6.png?v=1740813075517',
+        '7': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_7.png?v=1740813078980',
+        '8': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_8.png?v=1740813081847',
+        '9': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_9.png?v=1740813083434',
+        '0': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_0.png?v=1740813088800',
+        '00': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_00.png?v=1740813091667',
+        '+': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Tasu.png?v=1740813099553',
+        '-': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Minus.png?v=1740813113485',
+        '*': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Kakeru.png?v=1740813097105',
+        '/': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Waru.png?v=1740813094749',
+        '=': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Equal.png?v=1740813115741',
+        'CR': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_CR.png?v=1740813111553',
+        'backspace': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Yajirushi.png?v=1740813103774'
+      };
+
+      function createButton(num, onclickFunction) {
+        return `<button class="button" onclick="${onclickFunction}"><img src="${imageUrls[num]}" style="width: 35px; height: 35px; display: block; margin: 0 auto;" /></button>`;
+      }
+
+      const buttonsContainer = document.getElementById('buttons');
+      buttonsContainer.innerHTML = `
+        ${createButton('7', "appendNumber('7')")}
+        ${createButton('8', "appendNumber('8')")}
+        ${createButton('9', "appendNumber('9')")}
+        ${createButton('/', "setOperator('/')")}<br />
+        ${createButton('4', "appendNumber('4')")}
+        ${createButton('5', "appendNumber('5')")}
+        ${createButton('6', "appendNumber('6')")}
+        ${createButton('*', "setOperator('*')")}<br />
+        ${createButton('1', "appendNumber('1')")}
+        ${createButton('2', "appendNumber('2')")}
+        ${createButton('3', "appendNumber('3')")}
+        ${createButton('-', "setOperator('-')")}<br />
+        ${createButton('0', "appendNumber('0')")}
+        ${createButton('00', "appendNumber('00')")}
+        ${createButton('CR', "clearResult()")}
+        ${createButton('backspace', "backspace()")}<br />
+        <button class="large-button" onclick="setOperator('+')"><img src="${imageUrls['+']}" style="width: 35px; height: 35px; display: block; margin: 0 auto;" /></button>
+        <button class="large-button" onclick="calculate()"><img src="${imageUrls['=']}" style="width: 35px; height: 35px; display: block; margin: 0 auto;"" /></button>
+      `;
+
+      let currentInput = "0";
+      let displayValue = "0";
+      let previousResult = 0;
+      let operator = null;
+      let newInput = true;
+      let currentExpression = "";
+      let isFirstCalculation = true;
+
+      function appendNumber(num) {
+        if (newInput) {
+          currentInput = num;
+          displayValue = num;
+          currentExpression = num;
+          newInput = false;
+        } else {
+          currentInput += num;
+          displayValue += num;
+          currentExpression += num;
+        }
+        updateDisplay();
+      }
+
+      function backspace() {
+        if (currentInput === "0") return;
+
+        currentInput = currentInput.slice(0, -1) || "0";
+        displayValue = currentInput;
+        currentExpression = currentInput;
+        updateDisplay();
+      }
+
+      function setOperator(op) {
+        operator = op;
+        if (newInput) {
+          currentInput = "0" + op;
+          displayValue = "0" + op;
+          currentExpression = "0" + op;
+          newInput = false;
+        } else {
+          currentInput += op;
+          displayValue += op;
+          currentExpression += op;
+        }
+        updateDisplay();
+      }
+
+      function calculate() {
+        let result;
+        try {
+          result = eval(currentInput);
+        } catch (e) {
+          // result = "Error";
+          result = previousResult;
+          displayValue = currentExpression + "=Error";
+          currentInput = previousResult.toString();
+          addToHistory(`${currentExpression} <BR> → この入力は不正です。<br> → 計算を続けます。入力してください。<br>`);
+          newInput = true;
+          updateDisplay();
+    return;
+        }
+
+        displayValue = currentExpression + "=" + result.toLocaleString();
+        currentInput = result.toString();
+
+        let historyEntry;
+        if (isFirstCalculation) {
+          historyEntry = `0+(${currentExpression})=${result.toLocaleString()}`;
+          isFirstCalculation = false;
+        } else {
+          historyEntry = `${previousResult.toLocaleString()}+(${currentExpression})=${(
+            previousResult + result
+          ).toLocaleString()}`;
+        }
+        addToHistory(historyEntry);
+
+        previousResult = previousResult + result;
+
+        operator = null;
+        newInput = true;
+        updateDisplay();
+      }
+
+      function clearResult() {
+        if (confirm("新しい計算を始めますか？")) {
+          currentInput = "0";
+          displayValue = "0";
+          currentExpression = "";
+          addToHistory("<br>--- Clear ---<br>");
+          previousResult = 0;
+          isFirstCalculation = true;
+          operator = null;
+          newInput = true;
+          updateDisplay();
+        }
+      }
+
+      function updateDisplay() {
+        document.getElementById("display").value = displayValue;
+      }
+
+      function addToHistory(entry) {
+        const history = document.getElementById("history");
+        history.innerHTML += entry + "<br>";
+        history.scrollTop = history.scrollHeight;
+      }
+
+      document.addEventListener('touchstart', function(event) {
+        if (event.touches.length > 1) {
+          event.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('gesturestart', function(event) {
+        event.preventDefault();
+      });
+
+      document.addEventListener('gesturechange', function(event) {
+        event.preventDefault();
+      });
+
+      document
+        .getElementById("addShortcutButton")
+        .addEventListener("click", function () {
+          if (navigator.userAgent.match(/iPhone|iPad|iPod/i)) {
+            alert(
+              "iPhoneの場合は、Safariの共有ボタンをタップし、「ホーム画面に追加」を選択してください。"
+            );
+          } else if (navigator.userAgent.match(/Android/i)) {
+            alert(
+              "Androidの場合は、ブラウザのメニューから「ホーム画面に追加」を選択してください。"
+            );
+          } else {
+            alert("この機能はサポートされていません。");
+          }
+        });
+      
+      /* モーダル用のスクリプト　*/
+          function openImage() {
+              document.getElementById("myModal").style.display = "block";
+          }
+
+          function closeImage() {
+              document.getElementById("myModal").style.display = "none";
+          }
+
+          // モーダル外をクリックした時に閉じる
+          window.onclick = function(event) {
+              const modal = document.getElementById("myModal");
+              if (event.target === modal) {
+                  modal.style.display = "none";
+              }
+          }
+      /* モーダル用のスクリプト　終わり*/
+
+    </script>
+  </body>
+</html>

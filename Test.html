@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>画像表示</title>
+    <style>
+        /* モーダルのスタイル */
+        .modal {
+            display: none; /* 初期状態は非表示 */
+            position: fixed;
+            z-index: 1;
+            left: 25%;
+            top: 25%;
+            width: 70%;
+            height: 70%;
+            overflow: auto;
+            background-color: rgba(255, 255, 255, 0.25); /* 背景を白色で透過25% */
+        }
+        .modal-content {
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            hight: 80%;
+            max-width: 600px;
+        }
+        .close {
+            position: absolute; /* 絶対位置に設定 */
+            top: 10px; /* 上からの距離 */
+            left: 10px; /* 左からの距離 */
+            color: black;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close:hover,
+        .close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<button onclick="openImage()">紹介用ＱＲコード</button>
+
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeImage()">&times;</span>
+<!--         <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/QR_CODE.png?v=1740966816795" alt="紹介用ＱＲコード" style="width: 100%; hight: 100%;"> -->
+        <center>
+          <img src="https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/QR_CODE.png?v=1740966816795" alt="紹介用ＱＲコード" style="width: 70%; hight: 70%;">
+            <br/>このＱＲコードを
+            <br/>スマホでスキャンしてください。
+        </center>
+    </div>
+</div>
+
+<script>
+    function openImage() {
+        document.getElementById("myModal").style.display = "block";
+    }
+
+    function closeImage() {
+        document.getElementById("myModal").style.display = "none";
+    }
+
+    // モーダル外をクリックした時に閉じる
+    window.onclick = function(event) {
+        const modal = document.getElementById("myModal");
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
