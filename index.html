@@ -181,7 +181,7 @@
       </div>
     </div>
 
-    <script>
+    <!-- <script>
       "use strict"; // 厳密モードを有効化
       const imageUrls = {
         '1': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Number_1.png?v=1740813059207',
@@ -202,7 +202,31 @@
         '=': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Equal.png?v=1740813115741',
         'CR': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_CR.png?v=1740813111553',
         'backspace': 'https://cdn.glitch.global/8213c8f2-8397-411c-8f03-7681a9ed1ef7/Symbol_Yajirushi.png?v=1740813103774'
+      }; -->
+      
+      <script>
+      "use strict"; // 厳密モードを有効化
+      const imageUrls = {
+        '1': 'image/Number_1.png',
+        '2': 'image/Number_2.png',
+        '3': 'image/Number_3.png',
+        '4': 'image/Number_4.png',
+        '5': 'image/Number_5.png',
+        '6': 'image/Number_6.png',
+        '7': 'image/Number_7.png',
+        '8': 'image/Number_8.png',
+        '9': 'image/Number_9.png',
+        '0': 'image/Number_0.png',
+        '00': 'image/Number_00.png',
+        '+': 'image/Symbol_Tasu.png',
+        '-': 'image/Symbol_Minus.png',
+        '*': 'image/Symbol_Kakeru.png',
+        '/': 'image/Symbol_Waru.png',
+        '=': 'image/Symbol_Equal.png',
+        'CR': 'image/Symbol_CR.png',
+        'backspace': 'image/Symbol_Yajirushi.png'
       };
+
 
       function createButton(num, onclickFunction) {
         return `<button class="button" onclick="${onclickFunction}"><img src="${imageUrls[num]}" style="width: 35px; height: 35px; display: block; margin: 0 auto;" /></button>`;
